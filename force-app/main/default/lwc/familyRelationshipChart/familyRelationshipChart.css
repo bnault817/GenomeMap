@@ -1,0 +1,362 @@
+/**
+ * Family Relationship Chart – styles.
+ * Uses SLDS 2 global styling hooks (--slds-g-*) with hex fallbacks for SLDS 1.
+ * Card variants: .family-type-immediate (green), .family-type-extended (yellow), .family-type-other (gray),
+ * .center-card (brand blue for Target Individual).
+ */
+.chart-header {
+    cursor: pointer;
+    transition: background 0.15s;
+    border-color: var(--slds-g-color-border-base-1, #dddbda);
+}
+.chart-header:hover {
+    background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+.chart-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--slds-g-color-neutral-base-10, #080707);
+    margin: 0;
+}
+
+.chart-hint {
+    font-size: 0.7rem;
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+    margin: 0.35rem 0 0;
+}
+
+.chart-container {
+    padding: 0.75rem 1rem;
+    min-height: 120px;
+}
+
+/* Family tree layout – SLDS 2 styling hooks */
+.family-tree {
+    background: linear-gradient(
+        180deg,
+        var(--slds-g-color-neutral-base-100, #fff) 0%,
+        var(--slds-g-color-neutral-base-95, #f3f3f3) 100%
+    );
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+}
+
+.tree-generation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.tree-generation-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slds-g-color-neutral-base-40, #6b5b4f);
+    margin-bottom: 0.5rem;
+}
+
+.tree-branch-h {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0.75rem 1rem;
+}
+
+.tree-branch-marriage {
+    align-items: center;
+}
+
+.tree-node-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 1 auto;
+    min-width: 140px;
+    max-width: 200px;
+}
+
+.tree-node-wrap .card {
+    width: 100%;
+}
+
+.tree-connector-down {
+    width: 2px;
+    height: 14px;
+    background: var(--slds-g-color-border-base-2, #8b7355);
+    margin-bottom: 0;
+    border-radius: 0 0 2px 2px;
+}
+
+.tree-connector-up {
+    width: 2px;
+    height: 14px;
+    background: var(--slds-g-color-border-base-2, #8b7355);
+    margin-bottom: 0.25rem;
+    border-radius: 2px 2px 0 0;
+}
+
+.tree-trunk {
+    width: 2px;
+    height: 18px;
+    background: var(--slds-g-color-border-base-2, #8b7355);
+    margin: 0 auto 0.25rem;
+    border-radius: 1px;
+}
+
+.tree-marriage-line {
+    width: 24px;
+    min-width: 24px;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--slds-g-color-border-base-2, #8b7355) 20%,
+        var(--slds-g-color-border-base-2, #8b7355) 80%,
+        transparent
+    );
+    border-radius: 2px;
+    align-self: center;
+}
+
+.chart-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.chart-row-label {
+    margin-bottom: 0.25rem;
+}
+
+.chart-row-label .row-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+}
+
+.chart-row-cards {
+    margin-bottom: 0.5rem;
+}
+
+.chart-row-center {
+    align-items: stretch;
+}
+
+/* 4 cards across: ~22% each + gap */
+.card-wrap {
+    flex: 0 1 calc(25% - 0.6rem);
+    min-width: 140px;
+    max-width: 200px;
+}
+
+.spouse-link {
+    width: 20px;
+    min-width: 20px;
+    height: 2px;
+    background: var(--slds-g-color-neutral-base-80, #c9c9c9);
+    align-self: center;
+}
+
+.connector-vertical {
+    width: 2px;
+    height: 16px;
+    background: var(--slds-g-color-neutral-base-80, #c9c9c9);
+    margin: 0 auto 0.25rem;
+}
+
+.center-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+.center-card {
+    min-width: 0;
+}
+
+.card {
+    border-radius: 8px;
+    border: 1px solid var(--slds-g-color-border-base-1, #dddbda);
+    box-shadow: 0 1px 3px var(--slds-g-color-neutral-10-opacity-10, rgba(24, 24, 24, 0.1));
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.15s;
+    cursor: pointer;
+}
+
+.family-tree .card {
+    border-radius: 10px;
+    border: 1px solid var(--slds-g-color-border-base-2, #c4b8a9);
+    box-shadow: 0 2px 8px var(--slds-g-color-neutral-10-opacity-25, rgba(24, 24, 24, 0.25)),
+        inset 0 1px 0 var(--slds-g-color-neutral-100-opacity-25, rgba(255, 255, 255, 0.25));
+}
+
+.card:hover {
+    box-shadow: 0 2px 6px var(--slds-g-color-neutral-10-opacity-25, rgba(24, 24, 24, 0.25));
+}
+
+.family-tree .card:hover {
+    box-shadow: 0 4px 12px var(--slds-g-color-neutral-10-opacity-25, rgba(24, 24, 24, 0.25)),
+        inset 0 1px 0 var(--slds-g-color-neutral-100-opacity-25, rgba(255, 255, 255, 0.25));
+}
+
+/* Immediate family – SLDS 2 success semantic */
+.family-type-immediate {
+    border-left: 3px solid var(--slds-g-color-success-base-60, #2e844a);
+    background: linear-gradient(
+        to bottom,
+        var(--slds-g-color-success-base-95, #e8f5e9) 0%,
+        var(--slds-g-color-neutral-base-100, #fff) 100%
+    );
+}
+
+/* Target Individual – SLDS 2 brand */
+.center-card,
+.tree-node-target .card {
+    border-left: 3px solid var(--slds-g-color-brand-base-60, #0176d3);
+    background: linear-gradient(
+        to bottom,
+        var(--slds-g-color-brand-base-95, #e8f4fc) 0%,
+        var(--slds-g-color-brand-base-100, #f0f8ff) 100%
+    );
+}
+
+/* Extended family – SLDS 2 warning semantic */
+.family-type-extended {
+    border-left: 3px solid var(--slds-g-color-warning-base-60, #b8860b);
+    background: linear-gradient(
+        to bottom,
+        var(--slds-g-color-warning-base-95, #fffbea) 0%,
+        var(--slds-g-color-neutral-base-100, #fff) 100%
+    );
+}
+
+/* Other – SLDS 2 neutral */
+.family-type-other {
+    border-left: 3px solid var(--slds-g-color-neutral-base-50, #706e6b);
+    background: linear-gradient(
+        to bottom,
+        var(--slds-g-color-neutral-base-95, #f3f3f3) 0%,
+        var(--slds-g-color-neutral-base-100, #fff) 100%
+    );
+}
+
+.card-inner {
+    padding: 0.5rem 0.65rem;
+}
+
+.card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-bottom: 0.4rem;
+}
+
+/* Icon color: use global hook; --slds-c-* not supported in SLDS 2 but used for SLDS 1 */
+.card-avatar {
+    --slds-c-icon-color-foreground-default: var(--slds-g-color-neutral-base-50, #706e6b);
+    flex-shrink: 0;
+}
+
+.card-top-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.25rem;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+}
+
+.card-label,
+.card-relation-type {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--slds-g-color-neutral-base-20, #3e3e3c);
+}
+
+.card-family-type {
+    font-size: 0.6rem;
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+    background: var(--slds-g-color-neutral-10-opacity-10, rgba(24, 24, 24, 0.06));
+    padding: 0.15rem 0.35rem;
+    border-radius: 3px;
+}
+
+.card-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--slds-g-color-neutral-base-10, #080707);
+    margin-bottom: 0.35rem;
+    word-break: break-word;
+    line-height: 1.2;
+}
+
+.card-details {
+    font-size: 0.7rem;
+}
+
+.detail-row {
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 0.2rem;
+    align-items: baseline;
+}
+
+.detail-row .label {
+    color: var(--slds-g-color-neutral-base-50, #706e6b);
+    min-width: 2.8rem;
+    flex-shrink: 0;
+}
+
+.detail-row .value {
+    color: var(--slds-g-color-neutral-base-20, #3e3e3c);
+    word-break: break-word;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.related-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0;
+    padding: 0.5rem 0 0;
+}
+
+.related-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 1 calc(25% - 0.6rem);
+    min-width: 140px;
+    max-width: 200px;
+}
+
+.connector-to-card {
+    width: 2px;
+    height: 12px;
+    background: var(--slds-g-color-neutral-base-80, #c9c9c9);
+    margin-bottom: 0;
+}
+
+.related-card-wrapper .card {
+    width: 100%;
+    min-width: 0;
+}

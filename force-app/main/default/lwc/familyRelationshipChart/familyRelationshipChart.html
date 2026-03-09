@@ -1,0 +1,220 @@
+<!--
+    Family Relationship Chart – template structure:
+    1. Header (center name) – click navigates to record
+    2. Error message (if getChartData fails)
+    3. Tree: Parents → Target Individual + Spouse(s) → Children → Siblings → Extended
+    Each person card: single-click = re-center, double-click = navigate to Account.
+-->
+<template>
+    <lightning-card>
+        <template lwc:if={hasCenter}>
+            <div class="chart-header slds-p-around_medium slds-border_bottom" onclick={handleAccountClick} role="button" tabindex="0" onkeydown={handleAccountKeyDown} aria-label="View record">
+                <h1 class="slds-text-heading_medium slds-text-color_default chart-title">{centerPerson.name}</h1>
+                <p class="slds-text-body_small slds-text-color_weak chart-hint slds-m-top_x-small" lwc:if={isDrilledIn}>Click Target Individual card to return to record page. Double-click any card to open that record.</p>
+            </div>
+        </template>
+        <template lwc:if={error}>
+            <div class="slds-p-around_medium">
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span class="slds-assistive-text">error</span>
+                    <h2 class="slds-text-heading_small">{error}</h2>
+                </div>
+            </div>
+        </template>
+
+        <template lwc:if={hasCenter}>
+            <div class="chart-container family-tree">
+                <!-- Parents -->
+                <template lwc:if={hasParents}>
+                    <div class="tree-generation">
+                        <span class="tree-generation-label">Parents</span>
+                        <div class="tree-branch-h">
+                            <template for:each={parents} for:item="person">
+                                <div key={person.id} class="tree-node-wrap">
+                                    <div class={person.cardClass} role="button" tabindex="0" data-account-id={person.accountId} onclick={handleRelatedCardClick} ondblclick={handleRelatedCardDblClick} onkeydown={handleRelatedCardKeyDown}>
+                                        <div class="card-inner">
+                                            <div class="card-top">
+                                                <lightning-icon icon-name="standard:contact" alternative-text="Person" class="card-avatar"></lightning-icon>
+                                                <div class="card-top-content">
+                                                    <span class="card-relation-type">{person.relationType}</span>
+                                                    <div class="card-name">{person.name}</div>
+                                                </div>
+                                            </div>
+                                            <div class="card-details">
+                                                <div class="detail-row"><span class="label">Phone:</span><span class="value">{person.phone}</span></div>
+                                                <div class="detail-row"><span class="label">Mobile:</span><span class="value">{person.mobilePhone}</span></div>
+                                                <div class="detail-row"><span class="label">Email:</span><span class="value">{person.email}</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tree-connector-down"></div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="tree-trunk"></div>
+                </template>
+
+                <!-- Target Individual with Spouse -->
+                <div class="tree-generation tree-generation-center">
+                    <div class="tree-branch-h tree-branch-marriage">
+                        <div class="tree-node-wrap tree-node-target">
+                            <div class="card-wrap">
+                                <div class="card family-type-immediate center-card" role="button" tabindex="0" onclick={handleCenterCardClick} ondblclick={handleCenterCardDblClick} onkeydown={handleAccountKeyDown}>
+                                    <div class="card-inner">
+                                        <div class="card-top">
+                                            <lightning-icon icon-name="standard:contact" alternative-text="Person" class="card-avatar"></lightning-icon>
+                                            <div class="card-top-content">
+                                                <span class="card-label">Target Individual</span>
+                                                <div class="card-name">{centerPerson.name}</div>
+                                            </div>
+                                        </div>
+                                        <div class="card-details">
+                                            <div class="detail-row"><span class="label">Phone:</span><span class="value">{centerPerson.phone}</span></div>
+                                            <div class="detail-row"><span class="label">Mobile:</span><span class="value">{centerPerson.mobilePhone}</span></div>
+                                            <div class="detail-row"><span class="label">Email:</span><span class="value">{centerPerson.email}</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <template lwc:if={hasSpousePeople}>
+                            <div class="tree-marriage-line" aria-hidden="true"></div>
+                            <template for:each={spousePeople} for:item="person">
+                                <div key={person.id} class="tree-node-wrap">
+                                    <div class={person.cardClass} role="button" tabindex="0" data-account-id={person.accountId} onclick={handleRelatedCardClick} ondblclick={handleRelatedCardDblClick} onkeydown={handleRelatedCardKeyDown}>
+                                        <div class="card-inner">
+                                            <div class="card-top">
+                                                <lightning-icon icon-name="standard:contact" alternative-text="Person" class="card-avatar"></lightning-icon>
+                                                <div class="card-top-content">
+                                                    <span class="card-relation-type">{person.relationType}</span>
+                                                    <div class="card-name">{person.name}</div>
+                                                </div>
+                                            </div>
+                                            <div class="card-details">
+                                                <div class="detail-row"><span class="label">Phone:</span><span class="value">{person.phone}</span></div>
+                                                <div class="detail-row"><span class="label">Mobile:</span><span class="value">{person.mobilePhone}</span></div>
+                                                <div class="detail-row"><span class="label">Email:</span><span class="value">{person.email}</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- Children -->
+                <template lwc:if={hasChildren}>
+                    <div class="tree-trunk"></div>
+                    <div class="tree-generation">
+                        <span class="tree-generation-label">Children</span>
+                        <div class="tree-branch-h">
+                            <template for:each={children} for:item="person">
+                                <div key={person.id} class="tree-node-wrap">
+                                    <div class="tree-connector-up"></div>
+                                    <div class={person.cardClass} role="button" tabindex="0" data-account-id={person.accountId} onclick={handleRelatedCardClick} ondblclick={handleRelatedCardDblClick} onkeydown={handleRelatedCardKeyDown}>
+                                        <div class="card-inner">
+                                            <div class="card-top">
+                                                <lightning-icon icon-name="standard:contact" alternative-text="Person" class="card-avatar"></lightning-icon>
+                                                <div class="card-top-content">
+                                                    <span class="card-relation-type">{person.relationType}</span>
+                                                    <div class="card-name">{person.name}</div>
+                                                </div>
+                                            </div>
+                                            <div class="card-details">
+                                                <div class="detail-row"><span class="label">Phone:</span><span class="value">{person.phone}</span></div>
+                                                <div class="detail-row"><span class="label">Mobile:</span><span class="value">{person.mobilePhone}</span></div>
+                                                <div class="detail-row"><span class="label">Email:</span><span class="value">{person.email}</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Siblings -->
+                <template lwc:if={hasSiblings}>
+                    <div class="tree-trunk"></div>
+                    <div class="tree-generation">
+                        <span class="tree-generation-label">Siblings</span>
+                        <div class="tree-branch-h">
+                            <template for:each={siblings} for:item="person">
+                                <div key={person.id} class="tree-node-wrap">
+                                    <div class="tree-connector-up"></div>
+                                    <div class={person.cardClass} role="button" tabindex="0" data-account-id={person.accountId} onclick={handleRelatedCardClick} ondblclick={handleRelatedCardDblClick} onkeydown={handleRelatedCardKeyDown}>
+                                        <div class="card-inner">
+                                            <div class="card-top">
+                                                <lightning-icon icon-name="standard:contact" alternative-text="Person" class="card-avatar"></lightning-icon>
+                                                <div class="card-top-content">
+                                                    <span class="card-relation-type">{person.relationType}</span>
+                                                    <div class="card-name">{person.name}</div>
+                                                </div>
+                                            </div>
+                                            <div class="card-details">
+                                                <div class="detail-row"><span class="label">Phone:</span><span class="value">{person.phone}</span></div>
+                                                <div class="detail-row"><span class="label">Mobile:</span><span class="value">{person.mobilePhone}</span></div>
+                                                <div class="detail-row"><span class="label">Email:</span><span class="value">{person.email}</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Extended family -->
+                <template lwc:if={hasExtended}>
+                    <div class="tree-trunk"></div>
+                    <div class="tree-generation">
+                        <span class="tree-generation-label">Extended family</span>
+                        <div class="tree-branch-h">
+                            <template for:each={extended} for:item="person">
+                                <div key={person.id} class="tree-node-wrap">
+                                    <div class="tree-connector-up"></div>
+                                    <div class={person.cardClass} role="button" tabindex="0" data-account-id={person.accountId} onclick={handleRelatedCardClick} ondblclick={handleRelatedCardDblClick} onkeydown={handleRelatedCardKeyDown}>
+                                        <div class="card-inner">
+                                            <div class="card-top">
+                                                <lightning-icon icon-name="standard:contact" alternative-text="Person" class="card-avatar"></lightning-icon>
+                                                <div class="card-top-content">
+                                                    <span class="card-relation-type">{person.relationType}</span>
+                                                    <div class="card-name">{person.name}</div>
+                                                </div>
+                                            </div>
+                                            <div class="card-details">
+                                                <div class="detail-row"><span class="label">Phone:</span><span class="value">{person.phone}</span></div>
+                                                <div class="detail-row"><span class="label">Mobile:</span><span class="value">{person.mobilePhone}</span></div>
+                                                <div class="detail-row"><span class="label">Email:</span><span class="value">{person.email}</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <template lwc:if={showNoRelationshipsHint}>
+                    <div class="slds-p-around_medium slds-text-color_weak chart-data-hint">
+                        No relationships found. This chart uses <strong>AccountContactRelation</strong> (Account–Contact). Add related Contacts to this Account via Account Contact Relations and set the Roles field (e.g. Mother, Child, Spouse).
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <template lwc:if={showNoDataMessage}>
+            <div class="slds-p-around_medium slds-text-color_weak">
+                No account found for this record, or no relationships are set up. This chart uses <strong>Account–Contact</strong> relationships (AccountContactRelation), not Contact–Contact. Add related Contacts to this Account via Account Contact Relations and set the Roles field (e.g. Mother, Child, Spouse).
+            </div>
+        </template>
+
+        <template lwc:if={hasNoRecordId}>
+            <div class="slds-p-around_medium slds-text-color_weak">
+                Place this component on an Account (Person Account) or Contact record page to view the family relationship chart. Relationships are read from <strong>AccountContactRelation</strong> (Account–Contact).
+            </div>
+        </template>
+    </lightning-card>
+</template>
